@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aji Pangestu — Pramuniaga | Retail Staff | Store Operations | Assistant Chief Of Store</title>
+    <!-- Tailwind CSS & Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif']
+                    },
+                    colors: {
+                        canvas: '#FAF9F6',
+                        surface: '#FFFFFF',
+                        pastelRose: '#FDF2F8',
+                        pastelPeach: '#FFF7ED',
+                        pastelMint: '#ECFDF5',
+                        pastelSky: '#F0F9FF',
+                        pastelLavender: '#F5F3FF',
+                        pastelSand: '#FEFCE8',
+                        pastelApricot: '#FFEDD5'
+                    },
+                    boxShadow: {
+                        editorial: '0 24px 60px -15px rgba(15, 23, 42, 0.08)',
+                        card: '0 6px 26px -6px rgba(15, 23, 42, 0.05)',
+                        accentBtn: '0 10px 25px -6px rgba(249, 115, 22, 0.42)'
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        /* Latar belakang modern pastel-editorial dengan subtle grid */
+        body {
+            background-color: #FAF9F6;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(251, 146, 60, 0.12), transparent 34%),
+                radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.13), transparent 36%),
+                radial-gradient(circle at 82% 62%, rgba(167, 139, 250, 0.11), transparent 38%),
+                radial-gradient(circle at 15% 88%, rgba(52, 211, 153, 0.11), transparent 36%),
+                linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+            color: #0F172A;
+            overflow-x: clip;
+        }
+
+        /* Animasi masuk halus */
+        .fade-card {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .js-anim .fade-card:not(.shown) {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .fade-card.shown {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Highlight saat drag & drop gambar di Mode Pemilik */
+        .drop-active {
+            outline: 2px dashed #EA580C !important;
+            outline-offset: 4px;
+            background-color: rgba(255, 237, 213, 0.92) !important;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-orange-100 selection:text-orange-950">
+
+    <!-- FLOATING MODERN GLASS NAVBAR (Gaya Header & Menu) -->
+    <div class="sticky top-0 z-40 px-4 sm:px-6 pt-3 pb-2">
+        <header class="max-w-6xl mx-auto rounded-2xl bg-white/90 backdrop-blur-xl border border-slate-200/80 shadow-card px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4">
+            <a href="#beranda" class="flex items-center gap-3 font-display font-bold text-slate-950 tracking-tight">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-400 to-amber-300 border border-orange-300/70 flex items-center justify-center text-xs font-extrabold text-slate-950 shadow-sm">
+                    AP
+                </span>
+                <div class="leading-none">
+                    <span class="block text-sm sm:text-base font-extrabold text-slate-950 tracking-wide">AJI PANGESTU</span>
+                    <span class="hidden sm:block text-[11px] font-medium text-slate-500 mt-0.5">Retail Store Leadership</span>
+                </div>
+            </a>
+
+            <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1 text-xs lg:text-sm font-medium text-slate-600">
+                <a href="#profil" class="px-3.5 py-2 rounded-xl hover:bg-slate-100/80 hover:text-slate-950 transition-colors">Profil</a>
+                <a href="#pengalaman" class="px-3.5 py-2 rounded-xl hover:bg-slate-100/80 hover:text-slate-950 transition-colors">Pengalaman</a>
+                <a href="#pencapaian" class="px-3.5 py-2 rounded-xl hover:bg-slate-100/80 hover:text-slate-950 transition-colors">Penghargaan MVP</a>
+                <a href="#pendidikan-keahlian" class="px-3.5 py-2 rounded-xl hover:bg-slate-100/80 hover:text-slate-950 transition-colors">Kompetensi</a>
+                <a href="#kontak" class="px-3.5 py-2 rounded-xl hover:bg-slate-100/80 hover:text-slate-950 transition-colors">Kontak</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <span id="owner-badge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Pemilik Aktif
+                </span>
+                <button
+                    type="button"
+                    onclick="toggleMobileMenu()"
+                    aria-label="Buka Menu Navigasi"
+                    class="md:hidden w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200/80 flex items-center justify-center text-slate-900 transition-colors"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 9h16M4 15h16" />
+                    </svg>
+                </button>
+                <a href="#kontak" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs sm:text-sm font-bold transition-all shadow-accentBtn">
+                    <span>HUBUNGI</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                </a>
+            </div>
+        </header>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-nav-drawer" class="hidden md:hidden max-w-6xl mx-auto mt-2 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/80 shadow-editorial p-3 space-y-1 text-sm font-semibold text-slate-700">
+            <a href="#profil" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-pastelPeach hover:text-slate-950">Profil &amp; Ringkasan</a>
+            <a href="#pengalaman" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-pastelSky hover:text-slate-950">Pengalaman Kerja</a>
+            <a href="#pencapaian" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-pastelMint hover:text-slate-950">Penghargaan MVP</a>
+            <a href="#pendidikan-keahlian" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-pastelLavender hover:text-slate-950">Pendidikan &amp; Kompetensi</a>
+            <a href="#kontak" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-pastelRose hover:text-slate-950">Kontak Langsung</a>
+        </div>
+    </div>
+
+    <main id="beranda">
+        <!-- HERO SECTION: MODEL SHOWCASE STRIP + VISUAL STAGE + HEADLINE & CTA -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-14 lg:pt-8 lg:pb-20">
+            <div class="rounded-[2.25rem] bg-white/95 backdrop-blur-sm border border-slate-200/80 p-5 sm:p-8 lg:p-10 shadow-editorial fade-card">
+                <!-- Baris Atas: Strip Potret & Badge Pencapaian/Rating -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6">
+                    <div class="inline-flex items-center gap-2 p-1.5 rounded-2xl bg-pastelSand border border-amber-200/80 self-start">
+                        <div class="flex -space-x-2">
+                            <span class="w-9 h-9 rounded-xl bg-pastelSky border-2 border-white flex items-center justify-center text-[11px] font-extrabold text-sky-900">ACOS</span>
+                            <span class="w-9 h-9 rounded-xl bg-pastelMint border-2 border-white flex items-center justify-center text-[11px] font-extrabold text-emerald-900">MVP</span>
+                            <span class="w-9 h-9 rounded-xl bg-pastelRose border-2 border-white flex items-center justify-center text-[11px] font-extrabold text-pink-900">SOP</span>
+                            <span class="w-9 h-9 rounded-xl bg-pastelLavender border-2 border-white flex items-center justify-center text-[11px] font-extrabold text-purple-900">KPI</span>
+                            <span class="w-9 h-9 rounded-xl bg-pastelPeach border-2 border-white flex items-center justify-center text-[11px] font-extrabold text-orange-900">5Y</span>
+                        </div>
+                        <span class="pr-2.5 text-xs font-bold text-slate-700">Bogor, Jawa Barat</span>
+                    </div>
+
+                    <div class="flex flex-col sm:items-end gap-1">
+                        <div class="inline-flex items-center gap-1 text-amber-500" aria-label="Penghargaan MVP 2023 dan 2024">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3L22 9.3l-5 4.8 1.2 7L12 17.7 5.8 21.1 7 14.1 2 9.3l7.1-1L12 2z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3L22 9.3l-5 4.8 1.2 7L12 17.7 5.8 21.1 7 14.1 2 9.3l7.1-1L12 2z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3L22 9.3l-5 4.8 1.2 7L12 17.7 5.8 21.1 7 14.1 2 9.3l7.1-1L12 2z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3L22 9.3l-5 4.8 1.2 7L12 17.7 5.8 21.1 7 14.1 2 9.3l7.1-1L12 2z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3L22 9.3l-5 4.8 1.2 7L12 17.7 5.8 21.1 7 14.1 2 9.3l7.1-1L12 2z"/></svg>
+                        </div>
+                        <span class="text-[11px] sm:text-xs font-extrabold tracking-wider uppercase text-slate-700">
+                            2X MVP AWARDEE &bull; 5 TAHUN RETAIL
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Stage Utama Bergaya Banner Poster + Tombol Preview Tengah -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+                    <!-- Slot 1 (Foto Profil Formal) dalam Banner Pastel Beraksen Hangat -->
+                    <div class="lg:col-span-6">
+                        <div id="slot-box-hero" class="relative rounded-[1.85rem] bg-gradient-to-br from-amber-200/80 via-orange-100/85 to-pastelRose p-4 sm:p-6 border border-orange-200/80 overflow-hidden transition-all">
+                            <div class="relative aspect-[4/4] sm:aspect-[4/3] w-full rounded-2xl overflow-hidden bg-white border border-white/90 shadow-md flex items-center justify-center">
+                                <img
+                                    id="img-hero"
+                                    src="./assets/hero.jpg"
+                                    alt="Foto Profil Formal Aji Pangestu"
+                                    class="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
+                                />
+                                <button
+                                    type="button"
+                                    onclick="openProfileHighlight()"
+                                    aria-label="Lihat Ringkasan Profil Utama"
+                                    class="absolute inset-0 m-auto w-14 h-14 rounded-full bg-slate-950/75 hover:bg-slate-950 text-white flex items-center justify-center shadow-xl backdrop-blur-sm transition-transform hover:scale-105"
+                                >
+                                    <svg class="w-6 h-6 translate-x-0.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M8 5v14l11-7z" />
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="mt-3.5 flex items-center justify-between gap-2 px-1">
+                                <div>
+                                    <div class="text-sm font-display font-extrabold text-slate-950">Aji Pangestu</div>
+                                    <div class="text-xs font-medium text-slate-600">Assistant Chief of Store (ACOS)</div>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-white/90 border border-orange-200/80 text-[11px] font-bold text-orange-900">
+                                    Bogor, Jawa Barat.
+                                </span>
+                            </div>
+
+                            <!-- Kontrol Khusus Pemilik -->
+                            <div data-owner-only class="hidden mt-3 pt-3 border-t border-orange-300/70 flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-semibold text-slate-700">Slot 1: Foto Profil Utama</span>
+                                <button
+                                    type="button"
+                                    onclick="openSlotPicker('hero')"
+                                    class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-orange-600 text-white hover:bg-orange-700 transition-colors"
+                                >
+                                    Ubah Foto 1
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Headline & Ringkasan Tanpa Nama Perusahaan di Bio/Hero -->
+                    <div class="lg:col-span-6 space-y-5">
+                        <div class="inline-flex items-center px-3.5 py-1 rounded-full bg-pastelSky border border-sky-200/80 text-sky-950 text-xs font-extrabold uppercase tracking-wider">
+                            PORTFOLIO &amp; CV
+                        </div>
+
+                        <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-slate-950 leading-[1.1] tracking-tight">
+                            Aji Pangestu
+                        </h1>
+                        <p class="text-base sm:text-xl font-bold text-orange-950/85">
+                            Retail Store Operations &amp; Team Leadership
+                        </p>
+
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                            Berpengalaman di bidang retail selama <strong class="font-semibold text-slate-900">5 tahun</strong> dengan jabatan terakhir sebagai <strong class="font-semibold text-slate-900">Assistant Chief of Store</strong>. Terbiasa mengelola operasional toko, memimpin tim, memonitor penjualan &amp; KPI, mengendalikan stok, serta menjalankan administrasi secara terstruktur.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <a href="#pengalaman" class="inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs sm:text-sm font-extrabold tracking-wide transition-all shadow-accentBtn">
+                                <span>LIHAT PENGALAMAN</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                            <a href="#pencapaian" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-pastelLavender hover:bg-purple-100 text-slate-900 border border-purple-200/80 text-xs sm:text-sm font-bold transition-all">
+                                <span>Pencapaian MVP</span>
+                            </a>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-slate-100">
+                            <div class="p-3 rounded-2xl bg-canvas border border-slate-200/70">
+                                <div class="text-[11px] font-semibold text-slate-400">Telepon / WA</div>
+                                <div class="text-xs sm:text-sm font-bold text-slate-900 mt-0.5">0851-7832-7476</div>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-canvas border border-slate-200/70">
+                                <div class="text-[11px] font-semibold text-slate-400">Email</div>
+                                <div class="text-xs sm:text-sm font-bold text-slate-900 mt-0.5 truncate">Ajp.pangestu2026@gmail.com</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROFIL SINGKAT & FOTO OPERASIONAL (SLOT 2) -->
+        <section id="profil" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="rounded-[2.25rem] bg-white/95 border border-slate-200/80 p-6 sm:p-10 shadow-editorial fade-card">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="inline-block px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-pastelPeach text-orange-950 border border-orange-200/80">
+                        PROFIL SINGKAT
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-950 tracking-tight mt-2.5">
+                        Fokus Operasional &amp; Target
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            Berpengalaman di bidang retail dengan pengalaman kerja selama 5 tahun di sektor retail dan supermarket, dengan jabatan terakhir sebagai <strong class="text-slate-900 font-semibold">Assistant Chief of Store</strong>.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            Berpengalaman dalam manajemen operasional toko, kepemimpinan tim, monitoring penjualan, pengendalian stok, serta administrasi operasional. Memiliki kemampuan koordinasi, pemecahan masalah, dan berorientasi pada pencapaian target perusahaan.
+                        </p>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                            <div class="p-4 rounded-2xl bg-pastelSky border border-sky-200/80 text-center">
+                                <div class="font-display text-xl font-extrabold text-slate-950">5 Thn</div>
+                                <div class="text-xs font-medium text-slate-600 mt-0.5">Pengalaman</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-pastelLavender border border-purple-200/80 text-center">
+                                <div class="font-display text-xl font-extrabold text-slate-950">ACOS</div>
+                                <div class="text-xs font-medium text-slate-600 mt-0.5">Jabatan Terakhir</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-pastelMint border border-emerald-200/80 text-center">
+                                <div class="font-display text-xl font-extrabold text-slate-950">2x MVP</div>
+                                <div class="text-xs font-medium text-slate-600 mt-0.5">2023 &amp; 2024</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-pastelSand border border-amber-200/80 text-center">
+                                <div class="font-display text-xl font-extrabold text-slate-950">SOP &amp; KPI</div>
+                                <div class="text-xs font-medium text-slate-600 mt-0.5">Kepatuhan</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slot Foto 2: Operasional Toko -->
+                    <div class="lg:col-span-5">
+                        <div id="slot-box-ops" class="rounded-[1.85rem] bg-pastelPeach/80 border border-orange-200/80 p-4 sm:p-5 shadow-card transition-all">
+                            <div class="aspect-[4/5] w-full overflow-hidden rounded-2xl bg-white border border-orange-100 shadow-sm">
+                                <img
+                                    id="img-ops"
+                                    src="./assets/ops.png"
+                                    alt="Aktivitas Operasional Toko Aji Pangestu"
+                                    class="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
+                                />
+                            </div>
+                            <div class="mt-3.5 px-1">
+                                <div class="text-sm font-display font-extrabold text-slate-900">Pengawasan &amp; Koordinasi Lapangan</div>
+                                <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                                    Briefing tim, pelayanan pelanggan, serta penerapan SOP, planogram, dan akurasi stok harian.
+                                </p>
+                            </div>
+
+                            <!-- Kontrol Khusus Pemilik -->
+                            <div data-owner-only class="hidden mt-3 pt-3 border-t border-orange-200/80 flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-medium text-slate-600">Slot 2: Foto Operasional</span>
+                                <button
+                                    type="button"
+                                    onclick="openSlotPicker('ops')"
+                                    class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-600 text-white hover:bg-amber-700 transition-colors"
+                                >
+                                    Ubah Foto 2
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PENGALAMAN KERJA: TIMELINE LENGKAP -->
+        <section id="pengalaman" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center max-w-2xl mx-auto mb-10 fade-card">
+                <span class="inline-block px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-pastelSky text-sky-950 border border-sky-200/80">
+                    PENGALAMAN KERJA
+                </span>
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-950 tracking-tight mt-2.5">
+                    Riwayat Jabatan &amp; Tanggung Jawab
+                </h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Pengalaman 1: PT MIDI UTAMA INDONESIA TBK (ALFAMIDI) -->
+                <article class="rounded-[2.25rem] bg-white/95 border border-slate-200/80 p-6 sm:p-8 shadow-editorial fade-card">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-900 border border-indigo-200/70">
+                                    Industri Retail / Supermarket
+                                </span>
+                                <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">
+                                    April 2021 – November 2026
+                                </span>
+                            </div>
+                            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-950">
+                                PT MIDI UTAMA INDONESIA TBK (ALFAMIDI)
+                            </h3>
+                        </div>
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pastelSand border border-amber-200/80 text-amber-950 text-xs font-extrabold self-start md:self-auto">
+                            <span>Crew</span>
+                            <span class="text-orange-500">&rsaquo;</span>
+                            <span>Merchandiser</span>
+                            <span class="text-orange-500">&rsaquo;</span>
+                            <span>ACOS</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-6">
+                        <!-- ACOS -->
+                        <div class="lg:col-span-6 p-5 sm:p-6 rounded-2xl bg-pastelSky/85 border border-sky-200/80">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-sky-900">2023 – November 2026</span>
+                                <span class="px-2.5 py-0.5 rounded-md bg-white text-[11px] font-bold text-sky-900 border border-sky-200/70">Terakhir</span>
+                            </div>
+                            <h4 class="font-display text-lg sm:text-xl font-extrabold text-slate-950 mt-1.5">
+                                Assistant Chief of Store (ACOS)
+                            </h4>
+                            <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-slate-700 list-disc pl-4 leading-relaxed">
+                                <li>Mengatur jadwal kerja dan pembagian tugas karyawan berdasarkan kebutuhan operasional toko.</li>
+                                <li>Mengoordinasikan dan mengawasi aktivitas operasional harian serta produktivitas tim.</li>
+                                <li>Melakukan monitoring pencapaian target penjualan dan KPI toko.</li>
+                                <li>Mengontrol persediaan barang, proses receiving, dan pelaksanaan stock opname.</li>
+                                <li>Mengawasi transaksi kasir, administrasi, serta kesesuaian prosedur operasional.</li>
+                                <li>Memastikan penerapan SOP, standar pelayanan, merchandising, dan planogram.</li>
+                                <li>Melakukan pengendalian shrinkage serta evaluasi selisih persediaan.</li>
+                                <li>Melaksanakan briefing dan evaluasi kinerja tim untuk mendukung pencapaian target perusahaan.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Merchandiser & Crew -->
+                        <div class="lg:col-span-6 flex flex-col gap-5">
+                            <div class="p-5 sm:p-6 rounded-2xl bg-pastelMint/85 border border-emerald-200/80 flex-1">
+                                <div class="text-xs font-bold uppercase tracking-wider text-emerald-900">2022 – 2023</div>
+                                <h4 class="font-display text-lg font-extrabold text-slate-950 mt-1">
+                                    Merchandiser
+                                </h4>
+                                <ul class="mt-3 space-y-2 text-xs sm:text-sm text-slate-700 list-disc pl-4 leading-relaxed">
+                                    <li>Bertanggung jawab terhadap penataan dan display produk sesuai planogram.</li>
+                                    <li>Memastikan ketersediaan barang dan akurasi stok di area penjualan.</li>
+                                    <li>Melakukan pengecekan tanggal kedaluwarsa menggunakan FIFO/FEFO.</li>
+                                    <li>Menjaga kebersihan, kerapian, dan standar display produk.</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-5 sm:p-6 rounded-2xl bg-pastelRose/85 border border-pink-200/80 flex-1">
+                                <div class="text-xs font-bold uppercase tracking-wider text-pink-900">April 2021 – 2022</div>
+                                <h4 class="font-display text-lg font-extrabold text-slate-950 mt-1">
+                                    Crew
+                                </h4>
+                                <ul class="mt-3 space-y-2 text-xs sm:text-sm text-slate-700 list-disc pl-4 leading-relaxed">
+                                    <li>Memberikan pelayanan terbaik kepada pelanggan.</li>
+                                    <li>Melaksanakan transaksi penjualan dan operasional kasir.</li>
+                                    <li>Melakukan pengisian dan penataan barang di area penjualan.</li>
+                                    <li>Menjaga kebersihan dan kenyamanan lingkungan toko.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Pengalaman 2: PT Jitu Boga Rasa (Grand Garden Restaurant) -->
+                <article class="rounded-[2.25rem] bg-white/95 border border-slate-200/80 p-6 sm:p-8 shadow-editorial fade-card">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-100">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-lg text-xs font-bold bg-pastelSand text-amber-950 border border-amber-200/80">
+                                    Desember 2017 – September 2020
+                                </span>
+                                <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">
+                                    Cook Helper
+                                </span>
+                            </div>
+                            <h3 class="font-display text-xl font-extrabold text-slate-950">
+                                PT Jitu Boga Rasa (Grand Garden Restaurant)
+                            </h3>
+                            <p class="text-xs sm:text-sm font-medium text-slate-500 mt-0.5">
+                                Restaurant Grand Garden - Kebun Raya Bogor
+                            </p>
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-pastelPeach border border-orange-200/80 text-orange-950 text-xs font-bold self-start sm:self-auto">
+                            Kebun Raya Bogor
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <div class="p-4 rounded-2xl bg-canvas border border-slate-200/70">
+                            Membantu proses persiapan bahan makanan (food preparation) sesuai kebutuhan operasional dapur.
+                        </div>
+                        <div class="p-4 rounded-2xl bg-canvas border border-slate-200/70">
+                            Mendukung proses pengolahan dan penyajian makanan sesuai standar restoran.
+                        </div>
+                        <div class="p-4 rounded-2xl bg-canvas border border-slate-200/70">
+                            Memastikan kebersihan, kerapian, dan sanitasi area dapur sesuai prosedur kerja.
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- PENCAPAIAN MVP & FOTO ARCHIVEMENT (SLOT 3) -->
+        <section id="pencapaian" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="rounded-[2.25rem] bg-white/95 border border-slate-200/80 p-6 sm:p-10 shadow-editorial fade-card">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <span class="inline-block px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-pastelMint text-emerald-950 border border-emerald-200/80">
+                        PENCAPAIAN &amp; PENGHARGAAN
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-950 tracking-tight mt-2.5">
+                        MIDI VALUABLE PERFORMER (MVP) – PT MIDI UTAMA INDONESIA TBK
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="p-5 sm:p-6 rounded-2xl bg-pastelSand border border-amber-200/80 shadow-card">
+                            <span class="inline-block px-3 py-1 rounded-lg text-xs font-extrabold bg-amber-200/90 text-amber-950">2023</span>
+                            <h3 class="font-display text-lg font-extrabold text-slate-950 mt-3">
+                                2023 - MVP Merchandiser Reguler (Sertifikat)
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">
+                                Terpilih sebagai salah satu karyawan dalam program penghargaan MVP tingkat cabang, berdasarkan evaluasi performa dan kontribusi kerja.
+                            </p>
+                        </div>
+
+                        <div class="p-5 sm:p-6 rounded-2xl bg-pastelMint border border-emerald-200/80 shadow-card">
+                            <span class="inline-block px-3 py-1 rounded-lg text-xs font-extrabold bg-emerald-200/90 text-emerald-950">2024</span>
+                            <h3 class="font-display text-lg font-extrabold text-slate-950 mt-3">
+                                2024 - MVP Merchandiser Fresh (Sertifikat)
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">
+                                Kembali mendapatkan penghargaan MVP pada tahun berikutnya dalam kategori Merchandiser Fresh, sebagai bentuk konsistensi kinerja dan pencapaian standar performa perusahaan.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Slot Foto 3: Foto Achievement MVP -->
+                    <div class="lg:col-span-7">
+                        <div id="slot-box-mvp" class="rounded-[1.85rem] bg-pastelLavender/80 border border-purple-200/80 p-4 sm:p-5 shadow-card transition-all">
+                            <div class="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-slate-100 border border-white shadow-sm group">
+                                <img
+                                    id="img-mvp"
+                                    src="./assets/mvp.jpg"
+                                    alt="Foto Achievement MVP 2024 - Aji Pangestu"
+                                    class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                                />
+                                <button
+                                    type="button"
+                                    onclick="openLightbox()"
+                                    class="absolute bottom-3 right-3 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs font-extrabold shadow-accentBtn transition-all"
+                                >
+                                    <span>PERBESAR FOTO</span>
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="mt-3.5 px-1">
+                                <div class="text-sm font-display font-extrabold text-slate-900">Dokumentasi Pencapaian MVP</div>
+                                <p class="text-xs text-slate-600 mt-0.5">Penghargaan MIDI Valuable Performer tingkat cabang (2023 &amp; 2024).</p>
+                            </div>
+
+                            <!-- Kontrol Khusus Pemilik -->
+                            <div data-owner-only class="hidden mt-3 pt-3 border-t border-purple-200/80 flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-medium text-slate-600">Slot 3: Foto Achievement MVP</span>
+                                <button
+                                    type="button"
+                                    onclick="openSlotPicker('mvp')"
+                                    class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 text-white hover:bg-purple-700 transition-colors"
+                                >
+                                    Ubah Foto 3
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PENDIDIKAN & KEAHLIAN KOMPETENSI -->
+        <section id="pendidikan-keahlian" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center max-w-2xl mx-auto mb-10 fade-card">
+                <span class="inline-block px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-pastelLavender text-purple-950 border border-purple-200/80">
+                    PENDIDIKAN &amp; KEAHLIAN
+                </span>
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-950 tracking-tight mt-2.5">
+                    Keahlian dan Kompetensi
+                </h2>
+                <div class="mt-4">
+                    <a href="#kontak" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs font-extrabold tracking-wide shadow-accentBtn transition-all">
+                        <span>HUBUNGI UNTUK INTERVIEW</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Kompetensi -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8 fade-card">
+                <div class="p-6 rounded-[1.75rem] bg-pastelSky/85 border border-sky-200/80 shadow-card">
+                    <div class="w-12 h-12 rounded-2xl bg-white border border-sky-200 flex items-center justify-center text-sm font-extrabold text-sky-900 mb-4 shadow-sm">01</div>
+                    <h3 class="font-display text-base font-extrabold text-slate-950">Manajemen Operasional Toko</h3>
+                </div>
+                <div class="p-6 rounded-[1.75rem] bg-pastelRose/85 border border-pink-200/80 shadow-card">
+                    <div class="w-12 h-12 rounded-2xl bg-white border border-pink-200 flex items-center justify-center text-sm font-extrabold text-pink-900 mb-4 shadow-sm">02</div>
+                    <h3 class="font-display text-base font-extrabold text-slate-950">Kepemimpinan dan Manajemen Tim</h3>
+                </div>
+                <div class="p-6 rounded-[1.75rem] bg-pastelMint/85 border border-emerald-200/80 shadow-card">
+                    <div class="w-12 h-12 rounded-2xl bg-white border border-emerald-200 flex items-center justify-center text-sm font-extrabold text-emerald-900 mb-4 shadow-sm">03</div>
+                    <h3 class="font-display text-base font-extrabold text-slate-950">Monitoring Penjualan dan KPI</h3>
+                </div>
+                <div class="p-6 rounded-[1.75rem] bg-pastelSand/85 border border-amber-200/80 shadow-card">
+                    <div class="w-12 h-12 rounded-2xl bg-white border border-amber-200 flex items-center justify-center text-sm font-extrabold text-amber-900 mb-4 shadow-sm">04</div>
+                    <h3 class="font-display text-base font-extrabold text-slate-950">Pengendalian Persediaan dan Stok</h3>
+                </div>
+                <div class="p-6 rounded-[1.75rem] bg-pastelPeach/85 border border-orange-200/80 shadow-card">
+                    <div class="w-12 h-12 rounded-2xl bg-white border border-orange-200 flex items-center justify-center text-sm font-extrabold text-orange-900 mb-4 shadow-sm">05</div>
+                    <h3 class="font-display text-base font-extrabold text-slate-950">Merchandising dan Penataan Produk</h3>
+                </div>
+                <div class="p-6 rounded-[1.75rem] bg-pastelLavender/85 border border-purple-200/80 shadow-card">
+                    <div class="w-12 h-12 rounded-2xl bg-white border border-purple-200 flex items-center justify-center text-sm font-extrabold text-purple-900 mb-4 shadow-sm">06</div>
+                    <h3 class="font-display text-base font-extrabold text-slate-950">Pengelolaan Kasir dan Administrasi</h3>
+                </div>
+                <div class="p-6 rounded-[1.75rem] bg-pastelSky/85 border border-sky-200/80 shadow-card">
+                    <div class="w-12 h-12 rounded-2xl bg-white border border-sky-200 flex items-center justify-center text-sm font-extrabold text-indigo-900 mb-4 shadow-sm">07</div>
+                    <h3 class="font-display text-base font-extrabold text-slate-950">Microsoft Excel</h3>
+                </div>
+                <div class="p-6 rounded-[1.75rem] bg-pastelMint/85 border border-emerald-200/80 shadow-card">
+                    <div class="w-12 h-12 rounded-2xl bg-white border border-emerald-200 flex items-center justify-center text-sm font-extrabold text-teal-900 mb-4 shadow-sm">08</div>
+                    <h3 class="font-display text-base font-extrabold text-slate-950">Pelayanan Pelanggan</h3>
+                </div>
+            </div>
+
+            <!-- Kartu Pendidikan -->
+            <div class="rounded-[2.25rem] bg-white/95 border border-slate-200/80 p-6 sm:p-8 shadow-editorial fade-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-pastelLavender text-purple-950 border border-purple-200/80">
+                        Pendidikan Formal
+                    </span>
+                    <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-950 mt-2">
+                        SMK PEMBANGUNAN KOTA BOGOR
+                    </h3>
+                    <p class="text-sm font-semibold text-slate-600 mt-1">
+                        Jurusan Administrasi Perkantoran &bull; 2014 – 2017
+                    </p>
+                </div>
+                <span class="px-4 py-2 rounded-xl bg-pastelSand border border-amber-200/80 text-amber-950 text-xs font-extrabold self-start sm:self-auto">
+                    2014 – 2017
+                </span>
+            </div>
+        </section>
+
+        <!-- KONTAK LANGSUNG -->
+        <section id="kontak" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
+            <div class="rounded-[2.25rem] bg-gradient-to-br from-pastelPeach via-white to-pastelSky border border-slate-200/80 p-6 sm:p-10 shadow-editorial fade-card">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5 space-y-3">
+                        <span class="inline-block px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-slate-950 text-white">
+                            KONTAK
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">
+                            Hubungi Aji Pangestu
+                        </h2>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            Silakan hubungi melalui nomor telepon/WhatsApp atau email di samping untuk informasi lebih lanjut.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-3">
+                        <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-card">
+                            <div>
+                                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Telepon / WhatsApp</div>
+                                <div class="text-sm sm:text-base font-bold text-slate-950 mt-0.5">0851-7832-7476</div>
+                            </div>
+                            <button
+                                type="button"
+                                onclick="copyText('0851-7832-7476', 'Nomor telepon berhasil disalin!')"
+                                class="px-4 py-2.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs font-extrabold transition-all shrink-0"
+                            >
+                                Salin
+                            </button>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-card">
+                            <div class="min-w-0">
+                                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Email</div>
+                                <div class="text-sm sm:text-base font-bold text-slate-950 mt-0.5 truncate">Ajp.pangestu2026@gmail.com</div>
+                            </div>
+                            <button
+                                type="button"
+                                onclick="copyText('Ajp.pangestu2026@gmail.com', 'Alamat email berhasil disalin!')"
+                                class="px-4 py-2.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs font-extrabold transition-all shrink-0"
+                            >
+                                Salin
+                            </button>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-card flex items-center justify-between">
+                            <div>
+                                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Domisili</div>
+                                <div class="text-sm sm:text-base font-bold text-slate-950 mt-0.5">Bogor, Jawa Barat.</div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-pastelMint text-emerald-900 text-xs font-bold border border-emerald-200/70">
+                                Jawa Barat
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- PANEL ADMIN MODE PEMILIK (Hanya tampil saat PIN dibuka) -->
+    <section id="owner-admin-panel" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+        <div class="rounded-[2rem] bg-slate-950 text-white p-6 sm:p-8 shadow-2xl border border-slate-800">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Kontrol Khusus Pemilik</span>
+                    <h3 class="font-display text-xl font-bold mt-1">Kelola 3 Slot Foto, PIN &amp; Ekspor HTML Terkunci</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                        Klik tombol Ubah Foto pada masing-masing bingkai atau tarik file gambar langsung ke bingkai foto.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button
+                        type="button"
+                        onclick="exportLockedHtml()"
+                        class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-bold transition-colors"
+                    >
+                        Download HTML Final (Terkunci)
+                    </button>
+                    <button
+                        type="button"
+                        onclick="resetPhotos()"
+                        class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-semibold transition-colors"
+                    >
+                        Reset Default
+                    </button>
+                    <button
+                        type="button"
+                        onclick="lockOwner()"
+                        class="px-4 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/40 text-xs sm:text-sm font-semibold transition-colors"
+                    >
+                        Kunci Mode
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-5 flex flex-col sm:flex-row sm:items-end gap-3">
+                <div class="w-full sm:w-64">
+                    <label for="pin-change-input" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                        Ganti PIN Pemilik (Minimal 4 digit/karakter)
+                    </label>
+                    <input
+                        id="pin-change-input"
+                        type="password"
+                        inputmode="numeric"
+                        maxlength="12"
+                        placeholder="PIN baru..."
+                        class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400"
+                    />
+                </div>
+                <button
+                    type="button"
+                    onclick="saveNewPin()"
+                    class="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs sm:text-sm font-semibold transition-colors"
+                >
+                    Simpan PIN
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-200/80 bg-white/85 backdrop-blur-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-600">
+            <div class="font-medium">&copy; <span id="footer-year">2026</span> Aji Pangestu &bull; Portofolio &amp; CV Profesional</div>
+            <button
+                type="button"
+                onclick="openPinDialog()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+            >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                <span>Mode Pemilik</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Toast Notifikasi -->
+    <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 rounded-2xl bg-slate-950 text-white px-4 py-3 text-xs sm:text-sm font-semibold shadow-2xl border border-slate-800">
+        <span id="toast-text"></span>
+    </div>
+
+    <!-- Input File Tersembunyi -->
+    <input id="hidden-file-picker" type="file" accept="image/*" class="hidden" />
+
+    <!-- Modal PIN Pemilik -->
+    <div id="pin-dialog" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="pin-dialog-heading">
+        <div class="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl border border-slate-200">
+            <h3 id="pin-dialog-heading" class="font-display text-lg font-bold text-slate-950">Verifikasi Pemilik</h3>
+            <p class="text-xs text-slate-600 mt-1">
+                Masukkan PIN pemilik untuk mengelola foto portofolio (PIN bawaan: <strong class="text-slate-900">2026</strong>).
+            </p>
+            <form onsubmit="submitPinForm(event)" class="mt-4 space-y-3">
+                <input
+                    id="pin-entry"
+                    type="password"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    placeholder="Masukkan PIN..."
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                    required
+                />
+                <p id="pin-invalid-text" class="hidden text-xs font-semibold text-rose-600">PIN tidak sesuai. Silakan coba lagi.</p>
+                <div class="flex items-center justify-end gap-2 pt-1">
+                    <button
+                        type="button"
+                        onclick="closePinDialog()"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
+                    >
+                        Batal
+                    </button>
+                    <button
+                        type="submit"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition-colors"
+                    >
+                        Masuk
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Lightbox Foto Achievement MVP -->
+    <div id="mvp-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" onclick="closeLightboxOnBackdrop(event)">
+        <div class="w-full max-w-4xl rounded-3xl bg-white p-4 sm:p-5 shadow-2xl">
+            <div class="flex items-center justify-between gap-3 pb-3">
+                <div>
+                    <h4 class="font-display text-base sm:text-lg font-bold text-slate-950">Dokumentasi Pencapaian MVP</h4>
+                    <p class="text-xs text-slate-500">MIDI Valuable Performer &bull; PT Midi Utama Indonesia Tbk</p>
+                </div>
+                <button
+                    type="button"
+                    onclick="closeLightbox()"
+                    class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-colors"
+                >
+                    Tutup
+                </button>
+            </div>
+            <div class="max-h-[75vh] overflow-auto rounded-2xl bg-slate-100 flex items-center justify-center">
+                <img
+                    id="lightbox-image"
+                    src=""
+                    alt="Foto Achievement MVP Diperbesar"
+                    class="max-h-[72vh] w-auto max-w-full object-contain rounded-xl"
+                />
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const DEFAULT_OWNER_PIN = '2026';
+            const PIN_KEY = 'aji_portfolio_owner_pin_v1';
+            const SLOT_STORAGE = {
+                hero: 'aji_portfolio_photo_hero_v1',
+                ops: 'aji_portfolio_photo_ops_v1',
+                mvp: 'aji_portfolio_photo_mvp_v1'
+            };
+
+            // Daftar nama file foto yang diunggah user (mendukung folder ./assets/ di GitHub & root)
+            const PHOTO_FILES = {
+                hero: [
+                    './assets/hero.jpg',
+                    './assets/1000204996_2.jpg',
+                    './assets/1000204996.jpg',
+                    '1000204996_2.jpg',
+                    '1000204996.jpg'
+                ],
+                ops: [
+                    './assets/ops.png',
+                    './assets/1000205027_2.png',
+                    './assets/1000205027.png',
+                    '1000205027_2.png',
+                    '1000205027.png'
+                ],
+                mvp: [
+                    './assets/mvp.jpg',
+                    './assets/1000205103_2.jpg',
+                    './assets/1000205103.jpg',
+                    '1000205103_2.jpg',
+                    '1000205103.jpg'
+                ]
+            };
+
+            // Fallback SVG pastel profesional agar tidak pernah muncul gambar rusak
+            const SVG_PLACEHOLDERS = {
+                hero: createPastelPlaceholder('Aji Pangestu', 'Assistant Chief of Store • Bogor', '#FFEDD5', '#FCE7F3', '#0F172A'),
+                ops: createPastelPlaceholder('Operasional Toko', 'Kepemimpinan Tim & Standar Pelayanan', '#FFEDD5', '#DCFCE7', '#7C2D12'),
+                mvp: createPastelPlaceholder('Achievement MVP 2024', 'MIDI Valuable Performer • PT Midi Utama Indonesia Tbk', '#EDE9FE', '#FEF9C3', '#4C1D95')
+            };
+
+            let ownerUnlocked = false;
+            let selectedSlot = null;
+            let toastTimeout = null;
+
+            function createPastelPlaceholder(title, subtitle, startHex, endHex, titleColor) {
+                const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+                    <defs>
+                        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="${startHex}"/>
+                            <stop offset="100%" stop-color="${endHex}"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="800" height="800" rx="40" fill="url(#bg)"/>
+                    <circle cx="400" cy="300" r="108" fill="#FFFFFF" fill-opacity="0.82"/>
+                    <path d="M215 595 C215 480, 585 480, 585 595 Z" fill="#FFFFFF" fill-opacity="0.82"/>
+                    <text x="400" y="665" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="700" fill="${titleColor}">${escapeHtml(title)}</text>
+                    <text x="400" y="710" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="500" fill="#475569">${escapeHtml(subtitle)}</text>
+                </svg>`;
+                return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+            }
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function readStorage(key) {
+                try {
+                    return window.localStorage.getItem(key);
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function writeStorage(key, val) {
+                try {
+                    window.localStorage.setItem(key, val);
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            function deleteStorage(key) {
+                try {
+                    window.localStorage.removeItem(key);
+                } catch (e) {}
+            }
+
+            function notify(msg) {
+                const box = document.getElementById('toast-box');
+                const txt = document.getElementById('toast-text');
+                if (!box || !txt) return;
+                txt.textContent = msg;
+                box.classList.remove('hidden');
+                if (toastTimeout) clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(function () {
+                    box.classList.add('hidden');
+                }, 2600);
+            }
+
+            function applyImage(slot, src) {
+                const img = document.getElementById('img-' + slot);
+                if (img && src) {
+                    img.src = src;
+                }
+            }
+
+            function tryLoadFiles(slot, list, idx) {
+                if (!list || idx >= list.length) {
+                    applyImage(slot, SVG_PLACEHOLDERS[slot]);
+                    return;
+                }
+                const tester = new Image();
+                tester.onload = function () {
+                    applyImage(slot, list[idx]);
+                };
+                tester.onerror = function () {
+                    tryLoadFiles(slot, list, idx + 1);
+                };
+                tester.src = list[idx];
+            }
+
+            function initializeAllPhotos() {
+                ['hero', 'ops', 'mvp'].forEach(function (slot) {
+                    const imgEl = document.getElementById('img-' + slot);
+                    const inlineSrc = imgEl ? (imgEl.getAttribute('src') || '').trim() : '';
+                    if (inlineSrc && inlineSrc.startsWith('data:image/')) {
+                        applyImage(slot, inlineSrc);
+                        return;
+                    }
+                    const cached = readStorage(SLOT_STORAGE[slot]);
+                    if (cached && cached.startsWith('data:image/')) {
+                        applyImage(slot, cached);
+                    } else if (inlineSrc && !inlineSrc.startsWith('data:')) {
+                        const candidateList = [inlineSrc].concat(
+                            (PHOTO_FILES[slot] || []).filter(function (item) {
+                                return item !== inlineSrc;
+                            })
+                        );
+                        applyImage(slot, SVG_PLACEHOLDERS[slot]);
+                        tryLoadFiles(slot, candidateList, 0);
+                    } else {
+                        applyImage(slot, SVG_PLACEHOLDERS[slot]);
+                        tryLoadFiles(slot, PHOTO_FILES[slot], 0);
+                    }
+                });
+            }
+
+            function resizeAndEncodeImage(file, maxSize, quality, done) {
+                const reader = new FileReader();
+                reader.onload = function (ev) {
+                    const image = new Image();
+                    image.onload = function () {
+                        let w = image.width || 800;
+                        let h = image.height || 800;
+                        if (w > maxSize || h > maxSize) {
+                            if (w >= h) {
+                                h = Math.round((h * maxSize) / w);
+                                w = maxSize;
+                            } else {
+                                w = Math.round((w * maxSize) / h);
+                                h = maxSize;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.max(1, w);
+                        canvas.height = Math.max(1, h);
+                        const ctx = canvas.getContext('2d');
+                        if (!ctx) {
+                            done(ev.target.result);
+                            return;
+                        }
+                        ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+                        const mime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+                        done(canvas.toDataURL(mime, quality));
+                    };
+                    image.onerror = function () {
+                        done(ev.target.result);
+                    };
+                    image.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+
+            function processImageUpload(slot, file) {
+                if (!ownerUnlocked) {
+                    notify('Akses terkunci. Aktifkan Mode Pemilik terlebih dahulu.');
+                    return;
+                }
+                if (!file || !file.type || !file.type.startsWith('image/')) {
+                    notify('Pilih file gambar yang valid (JPG/PNG/WEBP).');
+                    return;
+                }
+                resizeAndEncodeImage(file, 960, 0.85, function (dataUrl) {
+                    applyImage(slot, dataUrl);
+                    const ok = writeStorage(SLOT_STORAGE[slot], dataUrl);
+                    notify(ok ? 'Foto berhasil diperbarui & tersimpan.' : 'Foto diperbarui di halaman.');
+                });
+            }
+
+            function updateOwnerVisibility() {
+                document.querySelectorAll('[data-owner-only]').forEach(function (el) {
+                    el.classList.toggle('hidden', !ownerUnlocked);
+                });
+                const panel = document.getElementById('owner-admin-panel');
+                if (panel) panel.classList.toggle('hidden', !ownerUnlocked);
+
+                const badge = document.getElementById('owner-badge');
+                if (badge) {
+                    if (ownerUnlocked) {
+                        badge.classList.remove('hidden');
+                        badge.classList.add('inline-flex');
+                    } else {
+                        badge.classList.add('hidden');
+                        badge.classList.remove('inline-flex');
+                    }
+                }
+            }
+
+            window.toggleMobileMenu = function () {
+                const drawer = document.getElementById('mobile-nav-drawer');
+                if (drawer) drawer.classList.toggle('hidden');
+            };
+
+            window.closeMobileMenu = function () {
+                const drawer = document.getElementById('mobile-nav-drawer');
+                if (drawer) drawer.classList.add('hidden');
+            };
+
+            window.openProfileHighlight = function () {
+                const target = document.getElementById('profil');
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                notify('Aji Pangestu • Assistant Chief of Store & 2x MVP');
+            };
+
+            window.openSlotPicker = function (slot) {
+                if (!ownerUnlocked) return;
+                selectedSlot = slot;
+                const picker = document.getElementById('hidden-file-picker');
+                if (picker) {
+                    picker.value = '';
+                    picker.click();
+                }
+            };
+
+            window.openPinDialog = function () {
+                const dialog = document.getElementById('pin-dialog');
+                const entry = document.getElementById('pin-entry');
+                const err = document.getElementById('pin-invalid-text');
+                if (err) err.classList.add('hidden');
+                if (dialog) dialog.classList.remove('hidden');
+                if (entry) {
+                    entry.value = '';
+                    setTimeout(function () {
+                        entry.focus();
+                    }, 40);
+                }
+            };
+
+            window.closePinDialog = function () {
+                const dialog = document.getElementById('pin-dialog');
+                if (dialog) dialog.classList.add('hidden');
+            };
+
+            window.submitPinForm = function (e) {
+                if (e) e.preventDefault();
+                const entry = document.getElementById('pin-entry');
+                const err = document.getElementById('pin-invalid-text');
+                const storedPin = readStorage(PIN_KEY);
+                const activePin = storedPin && storedPin.trim() ? storedPin.trim() : DEFAULT_OWNER_PIN;
+                const typed = entry ? entry.value.trim() : '';
+
+                if (typed === activePin) {
+                    ownerUnlocked = true;
+                    updateOwnerVisibility();
+                    window.closePinDialog();
+                    notify('Mode Pemilik aktif.');
+                } else if (err) {
+                    err.classList.remove('hidden');
+                }
+            };
+
+            window.lockOwner = function () {
+                ownerUnlocked = false;
+                selectedSlot = null;
+                updateOwnerVisibility();
+                notify('Mode Pemilik dikunci.');
+            };
+
+            window.saveNewPin = function () {
+                if (!ownerUnlocked) return;
+                const input = document.getElementById('pin-change-input');
+                const val = input ? input.value.trim() : '';
+                if (val.length < 4) {
+                    notify('PIN baru minimal 4 karakter.');
+                    return;
+                }
+                writeStorage(PIN_KEY, val);
+                input.value = '';
+                notify('PIN pemilik berhasil diubah.');
+            };
+
+            window.resetPhotos = function () {
+                if (!ownerUnlocked) return;
+                ['hero', 'ops', 'mvp'].forEach(function (slot) {
+                    deleteStorage(SLOT_STORAGE[slot]);
+                    applyImage(slot, SVG_PLACEHOLDERS[slot]);
+                    tryLoadFiles(slot, PHOTO_FILES[slot], 0);
+                });
+                notify('Foto dikembalikan ke pengaturan awal.');
+            };
+
+            window.exportLockedHtml = function () {
+                if (!ownerUnlocked) return;
+                try {
+                    const cloned = document.documentElement.cloneNode(true);
+                    const clonedPanel = cloned.querySelector('#owner-admin-panel');
+                    if (clonedPanel) clonedPanel.classList.add('hidden');
+                    const clonedBadge = cloned.querySelector('#owner-badge');
+                    if (clonedBadge) {
+                        clonedBadge.classList.add('hidden');
+                        clonedBadge.classList.remove('inline-flex');
+                    }
+                    const clonedDrawer = cloned.querySelector('#mobile-nav-drawer');
+                    if (clonedDrawer) clonedDrawer.classList.add('hidden');
+                    cloned.querySelectorAll('[data-owner-only]').forEach(function (el) {
+                        el.classList.add('hidden');
+                    });
+                    ['hero', 'ops', 'mvp'].forEach(function (slot) {
+                        const live = document.getElementById('img-' + slot);
+                        const target = cloned.querySelector('#img-' + slot);
+                        if (live && target && live.src) {
+                            target.setAttribute('src', live.src);
+                        }
+                    });
+                    const finalCode = '<!DOCTYPE html>\n' + cloned.outerHTML;
+                    const blob = new Blob([finalCode], { type: 'text/html;charset=utf-8' });
+                    const link = document.createElement('a');
+                    const objectUrl = URL.createObjectURL(blob);
+                    link.href = objectUrl;
+                    link.download = 'Portofolio_Aji_Pangestu.html';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    setTimeout(function () {
+                        URL.revokeObjectURL(objectUrl);
+                    }, 1000);
+                    notify('File HTML final (terkunci) berhasil diunduh.');
+                } catch (err) {
+                    notify('Gagal mengunduh file di peramban ini.');
+                }
+            };
+
+            window.openLightbox = function () {
+                const srcImg = document.getElementById('img-mvp');
+                const modalImg = document.getElementById('lightbox-image');
+                const modal = document.getElementById('mvp-modal');
+                if (srcImg && modalImg) {
+                    modalImg.src = srcImg.src || SVG_PLACEHOLDERS.mvp;
+                }
+                if (modal) modal.classList.remove('hidden');
+            };
+
+            window.closeLightbox = function () {
+                const modal = document.getElementById('mvp-modal');
+                if (modal) modal.classList.add('hidden');
+            };
+
+            window.closeLightboxOnBackdrop = function (e) {
+                if (e && e.target && e.target.id === 'mvp-modal') {
+                    window.closeLightbox();
+                }
+            };
+
+            window.copyText = function (value, message) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = value;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.left = '-9999px';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    notify(message || 'Disalin!');
+                } catch (e) {
+                    notify(value);
+                }
+            };
+
+            function bindDragAndDrop() {
+                ['hero', 'ops', 'mvp'].forEach(function (slot) {
+                    const box = document.getElementById('slot-box-' + slot);
+                    if (!box) return;
+                    box.addEventListener('dragover', function (e) {
+                        if (!ownerUnlocked) return;
+                        e.preventDefault();
+                        box.classList.add('drop-active');
+                    });
+                    box.addEventListener('dragleave', function () {
+                        box.classList.remove('drop-active');
+                    });
+                    box.addEventListener('drop', function (e) {
+                        box.classList.remove('drop-active');
+                        if (!ownerUnlocked) return;
+                        e.preventDefault();
+                        const files = e.dataTransfer && e.dataTransfer.files;
+                        if (files && files[0]) {
+                            processImageUpload(slot, files[0]);
+                        }
+                    });
+                });
+            }
+
+            function initReveal() {
+                const cards = document.querySelectorAll('.fade-card');
+                if (!cards.length || !('IntersectionObserver' in window)) return;
+                document.documentElement.classList.add('js-anim');
+                const io = new IntersectionObserver(
+                    function (entries) {
+                        entries.forEach(function (entry) {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('shown');
+                                io.unobserve(entry.target);
+                            }
+                        });
+                    },
+                    { threshold: 0.08 }
+                );
+                cards.forEach(function (c) {
+                    io.observe(c);
+                });
+                setTimeout(function () {
+                    cards.forEach(function (c) {
+                        c.classList.add('shown');
+                    });
+                }, 1000);
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                const yr = document.getElementById('footer-year');
+                if (yr) yr.textContent = String(new Date().getFullYear());
+
+                const picker = document.getElementById('hidden-file-picker');
+                if (picker) {
+                    picker.addEventListener('change', function (e) {
+                        const file = e.target && e.target.files && e.target.files[0];
+                        if (file && selectedSlot) {
+                            processImageUpload(selectedSlot, file);
+                        }
+                        selectedSlot = null;
+                    });
+                }
+
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') {
+                        window.closeLightbox();
+                        window.closePinDialog();
+                        window.closeMobileMenu();
+                    }
+                });
+
+                updateOwnerVisibility();
+                initializeAllPhotos();
+                bindDragAndDrop();
+                initReveal();
+            });
+        })();
+    </script>
+</body>
+</html>
